@@ -1,6 +1,7 @@
 {
   "functions": {
     "api/card.js": {
+          "includeFiles": "profile-card.svg",
       "maxDuration": 15
     },
     "api/snake.js": {

@@ -2,6 +2,14 @@
   "name": "s0x2-dev-profile-card",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+        "check": "node --check generate-profile.js && node --check api/card.js && node --check api/snake.js && npm test",
+    "generate": "node generate-profile.js"
+  },
   "dependencies": {
     "@vercel/kv": "^3.0.0"
   }

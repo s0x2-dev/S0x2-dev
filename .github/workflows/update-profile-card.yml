@@ -18,10 +18,14 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Validate JavaScript
+        run: npm run check
+
       - name: Generate profile card
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
-        run: node generate-profile.js
+          GITHUB_USERNAME: S0x2-dev
+        run: npm run generate
 
       - name: Commit & push
         run: |
