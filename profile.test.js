@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { streak, languages, summarize } = require('./lib/stats');
 const { render } = require('./lib/render');
-const { parseTrack } = require('./lib/profile');
+const { parseTrack, spotify } = require('./lib/profile');
 
 const day = (date, contributionCount = 1) => ({ date, contributionCount });
 
@@ -34,6 +34,26 @@ test('Spotify picks the cover rather than the logo and normalizes padded JPEG da
     'data:image/png;base64,iVBORw==');
 });
 
+test('Spotify credits match the playing track and fall back to the widget', async t => {
+  const entity = { title: 'Tokyo', artists: ['zaichkou888', 'IVOXYGEN', 'HXPETRAIN'].map(name => ({ name })) };
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('redirect=true')) {
+      return new Response(null, { status: 302, headers: { location: 'spotify:track:60PRluW9xCpS4hmyhquvyA' } });
+    }
+    if (url.includes('/embed/track/')) {
+      if (!entity.title) return new Response(null, { status: 503 });
+      const data = { props: { pageProps: { state: { data: { entity } } } } };
+      return new Response(`<script id="__NEXT_DATA__">${JSON.stringify(data)}</script>`);
+    }
+    return new Response('<div class="song">Tokyo</div><div class="artist">zaichkou888</div>');
+  });
+  assert.equal((await spotify()).artist, 'zaichkou888, IVOXYGEN, HXPETRAIN');
+  entity.title = 'Next song';
+  assert.equal((await spotify()).artist, 'zaichkou888');
+  entity.title = null;
+  assert.equal((await spotify()).artist, 'zaichkou888');
+});
+
 test('render activity, escaped track and views without counting restricted activity as commits', () => {
   const days = [day('2026-01-01', 5)];
   const stats = summarize({
@@ -53,6 +73,30 @@ test('render activity, escaped track and views without counting restricted activ
   assert.match(svg, /#279361/);
   assert.match(svg, /Jan 1, 2026 · 5 contributions/);
   assert.match(svg, /class="day record-day"/);
+  assert.match(svg, /class="flame"/);
+  assert.match(svg, />44 pts to B</);
+  assert.doesNotMatch(svg, /Rank thresholds|rank-arc/);
+  const preview = rank => render({ ...stats, rank });
+  assert.match(preview({ level: 'A+', score: 86 }), />9 pts to S</);
+  assert.match(preview({ level: 'S', score: 95 }), />Top rank</);
+  assert.match(svg, />Jan 1, 2026</);
+  assert.doesNotMatch(svg, /Jan 1, 2026 – Jan 1, 2026/);
+  assert.match(svg, /@media \(prefers-reduced-motion: no-preference\)/);
   assert.doesNotMatch(svg, /NaN|undefined/);
   assert.match(render(stats), /Not playing/);
+});
+
+test('calendar wave advances by week and leaves an inactive streak still', () => {
+  const svg = render({
+    login: 'test', stars: 0, commits: 0, prs: 0, issues: 0, contributed: 0, total: 0,
+    days: [day('2026-01-04', 0), day('2026-01-11', 0)],
+    languages: [{ name: 'C', percent: 100 }], rank: { level: 'B-', score: 0 },
+    streak: { current: 0, longest: 0 },
+  });
+  assert.match(svg, /animation-delay:13ms/);
+  assert.doesNotMatch(svg, /class="flame"/);
+  assert.match(svg, /class="language" tabindex="0"/);
+  assert.match(svg, /<path class="draw" d="M685 78 A34 34 0 0 1 685 146 A34 34/);
+  assert.equal(svg.match(/class="draw"/g).length, 2);
+  assert.equal(svg.match(/class="grow"/g).length, 2);
 });
