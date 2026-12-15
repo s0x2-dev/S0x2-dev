@@ -22,6 +22,15 @@ test('languages aggregate by bytes and exclude ignored files', () => {
   assert.deepEqual(languages([]), []);
 });
 
+test('Spotify picks the cover rather than the logo and normalizes padded JPEG data', () => {
+  const player = '<text class="song">Track</text><img class="logo" src="data:image/png;base64,iVBORw=="/>';
+  const cover = '<img src="data:image/png;base64, /9j/4AAQ\nSkZJRg==" width="300" class="cover"/>';
+  assert.equal(parseTrack(player + cover).art, 'data:image/jpeg;base64,/9j/4AAQSkZJRg==');
+  assert.equal(parseTrack(player).art, undefined);
+  assert.equal(parseTrack(player + '<img class="cover" src="data:image/png;base64,iVBORw=="/>').art,
+    'data:image/png;base64,iVBORw==');
+});
+
 test('render activity, escaped track and views without counting restricted activity as commits', () => {
   const days = [day('2026-01-01', 5)];
   const stats = summarize({
