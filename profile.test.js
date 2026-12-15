@@ -1,9 +1,50 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const path = require('node:path');
 const { streak, languages, summarize } = require('./lib/stats');
 const { render } = require('./lib/render');
 const { github } = require('./lib/github');
 const { parse_track, spotify } = require('./lib/spotify');
+
+test('CLI writes the profile SVG without live API access', t => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'profile-test-'));
+    t.after(() => {
+        rmSync(directory, { recursive: true, force: true });
+    });
+
+    const output = path.join(directory, 'card.svg');
+    const user = {
+        login: 'test-profile',
+        repositories: { nodes: [], pageInfo: { hasNextPage: false } },
+        pullRequests: { totalCount: 0 },
+        issues: { totalCount: 0 },
+        repositoriesContributedTo: { totalCount: 0 },
+        contributionsCollection: {
+            totalCommitContributions: 0,
+            totalPullRequestReviewContributions: 0,
+            contributionCalendar: { weeks: [], totalContributions: 0 },
+        },
+    };
+    const mock_api = `globalThis.fetch = async url => {
+        if (url === 'https://api.github.com/graphql') {
+            return Response.json({ data: { user: ${JSON.stringify(user)} } });
+        }
+        return new Response('<div class="not-play"></div>');
+    };`;
+    const preload = `data:text/javascript,${encodeURIComponent(mock_api)}`;
+    execFileSync(process.execPath, ['--import', preload, 'generate-profile.js'], {
+        cwd: __dirname,
+        env: { ...process.env, GITHUB_TOKEN: 'test', PROFILE_OUTPUT: output },
+    });
+
+    const svg = readFileSync(output, 'utf8');
+    assert.match(svg, /^<svg\b/);
+    assert.match(svg, /test-profile · GitHub statistics/);
+    assert.match(svg, /<\/svg>\s*$/);
+});
 
 function day(date, count = 1) {
     return { date, contributionCount: count };

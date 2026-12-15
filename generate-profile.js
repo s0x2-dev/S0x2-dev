@@ -1,5 +1,5 @@
 const { writeFile } = require('node:fs/promises');
-const { generate } = require('./lib/spotify');
+const { generate } = require('./lib/profile');
 
 async function main() {
     const output = process.env.PROFILE_OUTPUT || 'profile-card.svg';
