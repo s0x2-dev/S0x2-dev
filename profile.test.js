@@ -10,9 +10,12 @@ test('streak spans New Year, skips an unfinished day and excludes future days', 
   const days = [day('2025-12-31'), day('2026-01-01'), day('2026-01-02', 0), day('2026-01-03')];
   assert.deepEqual(streak(days, '2026-01-02'), {
     current: 2, longest: 2, start: '2025-12-31', end: '2026-01-01',
+    recordStart: '2025-12-31', recordEnd: '2026-01-01',
   });
   assert.equal(streak(days, '2026-01-03').current, 1);
-  assert.deepEqual(streak(days, '2026-01-05'), { current: 0, longest: 2 });
+  assert.deepEqual(streak(days, '2026-01-05'), {
+    current: 0, longest: 2, recordStart: '2025-12-31', recordEnd: '2026-01-01',
+  });
 });
 
 test('languages aggregate by bytes and exclude ignored files', () => {
@@ -48,6 +51,8 @@ test('render activity, escaped track and views without counting restricted activ
   assert.match(svg, /&lt;3/);
   assert.match(svg, /1\.2k/);
   assert.match(svg, /#279361/);
+  assert.match(svg, /Jan 1, 2026 · 5 contributions/);
+  assert.match(svg, /class="day record-day"/);
   assert.doesNotMatch(svg, /NaN|undefined/);
   assert.match(render(stats), /Not playing/);
 });
