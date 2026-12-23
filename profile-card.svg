@@ -262,7 +262,7 @@
     d="M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M3 10h18M8 2v4m8-4v4" fill="none" stroke="#91a1f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><text x="53" y="248" font-size="15" fill="#91a1f1" font-weight="600" text-anchor="start">Contributions &amp; Activity</text>
 
     <path d="M259 390v120m242-120v120M16 521h728" stroke="#303033"/>
-    <g transform="translate(137 437)"><text x="0" y="0" font-size="32" fill="#c8c8c8" font-weight="700" text-anchor="middle">2,254</text></g>
+    <g transform="translate(137 437)"><text x="0" y="0" font-size="32" fill="#c8c8c8" font-weight="700" text-anchor="middle">2,258</text></g>
     <g transform="translate(137 467)"><text x="0" y="0" font-size="16" fill="#91a1f1" font-weight="600" text-anchor="middle">Total Contributions</text></g>
     <g transform="translate(137 490)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">300 active days</text></g>
     <path d="M365 399a34 34 0 1 0 30 0" stroke="#91a1f1" stroke-width="5" stroke-linecap="round" fill="none"/>
@@ -2134,7 +2134,7 @@
     </g>
     <g class="metadata" clip-path="url(#metadata)">
       <text x="90" y="403" font-size="13" fill="#c8c8c8" font-weight="700" text-anchor="start">SUA CHAMA - Slowed</text>
-      <text x="90" y="420" font-size="11" fill="#8c8c8c" font-weight="400" text-anchor="start">CHIEF DORO, CASAP</text>
+      <text x="90" y="420" font-size="11" fill="#8c8c8c" font-weight="400" text-anchor="start">CHIEF DORO</text>
     </g>
     <g class="eq" fill="#91a1f1"><rect x="398" y="411" width="3.5" height="12" rx="1.75" style="animation-delay:-0s"/><rect x="405" y="404" width="3.5" height="19" rx="1.75" style="animation-delay:-0.37s"/><rect x="412" y="413" width="3.5" height="10" rx="1.75" style="animation-delay:-0.74s"/><rect x="419" y="402" width="3.5" height="21" rx="1.75" style="animation-delay:-1.1099999999999999s"/><rect x="426" y="409" width="3.5" height="14" rx="1.75" style="animation-delay:-1.48s"/></g>
     <rect x="535" y="392" width="193" height="34" rx="5" fill="#171517"/>
