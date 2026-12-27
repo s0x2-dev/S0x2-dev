@@ -264,20 +264,20 @@
     <path d="M259 390v120m242-120v120M16 521h728" stroke="#303033"/>
     <g transform="translate(137 437)"><text x="0" y="0" font-size="32" fill="#c8c8c8" font-weight="700" text-anchor="middle">2,262</text></g>
     <g transform="translate(137 467)"><text x="0" y="0" font-size="16" fill="#91a1f1" font-weight="600" text-anchor="middle">Total Contributions</text></g>
-    <g transform="translate(137 490)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">296 active days</text></g>
+    <g transform="translate(137 490)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">297 active days</text></g>
     <path d="M365 399a34 34 0 1 0 30 0" stroke="#91a1f1" stroke-width="5" stroke-linecap="round" fill="none"/>
     <g class="flame"><path transform="translate(370 385) scale(0.8333333333333334)"
     d="M13 1C6 5 14 10 10 13Q7 14 6 9C-2 24 20 27 20 15 20 8 13 8 13 1Z" fill="none" stroke="#91a1f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <g transform="translate(380 439)"><text x="0" y="0" font-size="26" fill="#c8c8c8" font-weight="700" text-anchor="middle">30</text></g>
+    <g transform="translate(380 439)"><text x="0" y="0" font-size="26" fill="#c8c8c8" font-weight="700" text-anchor="middle">31</text></g>
     <g transform="translate(380 490)"><text x="0" y="0" font-size="17" fill="#91a1f1" font-weight="700" text-anchor="middle">Current Streak</text></g>
-    <g transform="translate(380 509)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">Nov 27 – Dec 26</text></g>
+    <g transform="translate(380 509)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">Nov 27 – Dec 27</text></g>
     <g class="record" tabindex="0" aria-label="Highlight longest streak">
       <rect x="510" y="383" width="224" height="135" fill="transparent"/>
-      <g class="detail"><text x="728" y="247" font-size="13" fill="#91a1f1" font-weight="600" text-anchor="end">Nov 27, 2026 – Dec 26, 2026</text></g>
+      <g class="detail"><text x="728" y="247" font-size="13" fill="#91a1f1" font-weight="600" text-anchor="end">Nov 27, 2026 – Dec 27, 2026</text></g>
       <path transform="translate(575.5 402.5) scale(1.0416666666666667)"
-    d="M6 2h12v6a6 7 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4l-5 3h10l-5-3" fill="none" stroke="#91a1f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(629 425)"><text x="0" y="0" font-size="29" fill="#c8c8c8" font-weight="700" text-anchor="middle">30</text></g>
+    d="M6 2h12v6a6 7 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v4l-5 3h10l-5-3" fill="none" stroke="#91a1f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(629 425)"><text x="0" y="0" font-size="29" fill="#c8c8c8" font-weight="700" text-anchor="middle">31</text></g>
       <g transform="translate(622 451)"><text x="0" y="0" font-size="16" fill="#91a1f1" font-weight="600" text-anchor="middle">Longest Streak</text></g>
-      <g transform="translate(622 471)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">Nov 27 – Dec 26</text></g>
+      <g transform="translate(622 471)"><text x="0" y="0" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="middle">Nov 27 – Dec 27</text></g>
       <rect x="542" y="483" width="160" height="5" rx="2.5" fill="#353338"/>
       <rect class="grow" x="542" y="483" width="160.0" height="5" rx="2.5" fill="#91a1f1"/>
       <g transform="translate(622 506)"><text x="0" y="0" font-size="11" fill="#8c8c8c" font-weight="400" text-anchor="middle">100% of record</text></g>
@@ -2102,6 +2102,11 @@
       <path d="M702.5 359.5h13v13h-13Z" fill="transparent"/>
       <rect style="animation-delay:735ms" x="704" y="361" width="10" height="10" rx="2" fill="#164437"/>
       <g class="detail"><text x="728" y="247" font-size="13" fill="#c8c8c8" font-weight="600" text-anchor="end">Dec 26, 2026 · 1 contribution</text></g>
+    </g>
+<g class="day record-day" tabindex="0" aria-label="Dec 27, 2026 · 2 contributions">
+      <path d="M714.5 281.5h13v13h-13Z" fill="transparent"/>
+      <rect style="animation-delay:676ms" x="716" y="283" width="10" height="10" rx="2" fill="#18704b"/>
+      <g class="detail"><text x="728" y="247" font-size="13" fill="#c8c8c8" font-weight="600" text-anchor="end">Dec 27, 2026 · 2 contributions</text></g>
     </g></g>
     <g class="period"><text x="728" y="247" font-size="12" fill="#8c8c8c" font-weight="400" text-anchor="end">Last 12 months</text></g>
   <g transform="translate(0 148)"><defs>
